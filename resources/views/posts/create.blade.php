@@ -1,0 +1,31 @@
+@extends('layouts.posts')
+@section('title', "Aggiungi un post")
+    @section('content')
+
+        <form action="{{route("posts.store")}}" method="POST">
+
+            {{-- Identifica la richiesta HTTPS a questo server particolare, è un token --}}
+            @csrf                              
+<div class="form-control d-flex">
+    <label for="title">Titolo</label>
+    <input type="text" name="title" id="title">
+</div>
+
+<div class="form-control d-flex">
+    <label for="author">Autore</label>
+    <input type="text" name="author" id="author">
+</div>
+
+<div class="form-control d-flex">
+    <label for="category">Categoria</label>
+    <input type="text" name="category" id="category">
+</div>
+
+<div class="form-control d-flex">
+    <label for="content">Contenuto</label>
+    <textarea name="content" id="content"  rows="5"></textarea>
+</div>
+<input type="submit" value="Salva">
+        </form>
+
+    @endsection
