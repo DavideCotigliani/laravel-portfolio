@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            CategoriesTableSeeder::class, //prima le categorie poi i post
             PostsTableSeeder::class
         ]);
     }

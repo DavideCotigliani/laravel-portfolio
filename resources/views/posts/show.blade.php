@@ -13,7 +13,7 @@
     {{$post->author}}
 </h2>
     <small>
-        {{$post->category}}
+        Categoria: {{$post->category->name}}
     </small>
     <section>
         {{$post->content}}

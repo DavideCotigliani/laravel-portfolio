@@ -17,8 +17,12 @@
 </div>
 
 <div class="form-control d-flex">
-    <label for="category">Categoria</label>
-    <input type="text" name="category" id="category">
+    <label for="category_id">Categoria</label>
+ <select name="category_id" id="category_id">
+    @foreach ($categories as $category)
+        <option value="{{$category->id}}"> {{$category->name}}</option>
+    @endforeach
+ </select>
 </div>
 
 <div class="form-control d-flex">
