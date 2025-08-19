@@ -1,11 +1,11 @@
 @extends('layouts.posts')
 @section('title', "Aggiungi un post")
     @section('content')
-
         <form action="{{route("posts.store")}}" method="POST">
 
             {{-- Identifica la richiesta HTTPS a questo server particolare, è un token --}}
-            @csrf                              
+            @csrf    
+
 <div class="form-control d-flex">
     <label for="title">Titolo</label>
     <input type="text" name="title" id="title">
@@ -23,6 +23,14 @@
         <option value="{{$category->id}}"> {{$category->name}}</option>
     @endforeach
  </select>
+</div>
+
+{{-- tags --}}
+<div class="form-control d-flex">
+@foreach ($tags as $tag)
+<input type="checkbox" name="tags[]" value="{{$tag->id}}" id="tag-{{$tag->id}}">
+<label for="tag-{{$tag->id}}">{{$tag->name}}</label>
+@endforeach
 </div>
 
 <div class="form-control d-flex">

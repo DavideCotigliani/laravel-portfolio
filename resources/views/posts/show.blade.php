@@ -9,12 +9,25 @@
     </button>
 
 </div>
+
 <h2>
     {{$post->author}}
 </h2>
     <small>
-        Categoria: {{$post->category->name}}
+        Categoria: {{$post->category->name}} <br>
     </small>
+
+    <small>
+      {{-- Mostriamo nella show, nel dettaglio, anche i tag --}}
+      Tags: 
+      @forelse ($post->tags as $tag)
+          
+      <span class="badge" style= "background-color:{{$tag->color}}">{{$tag->name}}</span>
+      @empty
+      Nessuno
+      @endforelse
+    </small>
+    
     <section>
         {{$post->content}}
     </section>

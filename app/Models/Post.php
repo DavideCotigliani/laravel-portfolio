@@ -11,4 +11,9 @@ class Post extends Model
     {
         return $this->belongsTo(Category::class);
     }
+    //colleghiamo i tag al post(avrà diversi tag)
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
+    }
 }

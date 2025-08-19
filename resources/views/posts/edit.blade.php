@@ -26,6 +26,14 @@
  </select>
 </div>
 
+{{-- tags --}}
+<div class="form-control d-flex">
+@foreach ($tags as $tag)
+<input type="checkbox" name="tags[]" value="{{$tag->id}}" id="tag-{{$tag->id}}" {{$post->tags->contains($tag->id) ? 'checked' : ''}}>
+<label for="tag-{{$tag->id}}">{{$tag->name}}</label>
+@endforeach
+</div>
+
 <div class="form-control d-flex">
     <label for="content">Contenuto</label>
     <textarea name="content" id="content"  rows="5">{{$post->content}}</textarea>

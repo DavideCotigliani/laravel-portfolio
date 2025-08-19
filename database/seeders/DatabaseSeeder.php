@@ -15,7 +15,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             CategoriesTableSeeder::class, //prima le categorie poi i post
-            PostsTableSeeder::class
+            PostsTableSeeder::class,
+            TagsTableSeeder::class,
         ]);
     }
 }
